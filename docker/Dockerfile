@@ -1,4 +1,4 @@
-FROM ros:humble
+FROM ros:humble-ros-base
 ENV DEBIAN_FRONTEND=noninteractive
 
 # ::: [S1] DEPENDENCIES :::
@@ -45,12 +45,12 @@ RUN curl -sSL https://packages.osrfoundation.org/gazebo.gpg \
 
 RUN echo "deb [signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] \
 	http://packages.osrfoundation.org/gazebo/ubuntu-stable jammy main" \
-	> /etc/apt/source.list.d/gazebo-stable.list
+	> /etc/apt/sources.list.d/gazebo-stable.list
 
-RUN apt-get update && apt-get install -y \
-	gz-harmonic \
-	ros-humble-ros-gzharmonic \
-	&& rm -rf /var/lib/apt/lists/*
+#RUN apt-get update && apt-get install -y \
+#	gz-harmonic \
+#	ros-humble-ros-gzharmonic \
+#	&& rm -rf /var/lib/apt/lists/*
 
 
 RUN apt-get update && apt-get install -y \
@@ -80,6 +80,7 @@ RUN apt-get update && apt-get install -y \
 	ros-humble-ros-gz \
 	ros-humble-ros-gz-bridge \
 	ros-humble-ros-gz-sim \
+	ros-humble-ros-gz-image \
 	&& rm -rf /var/lib/apt/lists/*
 
 
