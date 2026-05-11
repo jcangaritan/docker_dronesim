@@ -83,6 +83,15 @@ RUN apt-get update && apt-get install -y \
 	ros-humble-ros-gz-image \
 	&& rm -rf /var/lib/apt/lists/*
 
+RUN git clone -b v2.4.3 https://github.com/eProsima/Micro-XRCE-DDS-Agent.git /tmp/Micro-XRCE-DDS-Agent && \
+	cd /tmp/Micro-XRCE-DDS-Agent && \
+	mkdir build && \
+	cd build && \
+	cmake .. && \
+	make -j$(nproc) && \
+	make install && \
+	rm -rf /tmp/Micro-XRCE-DDS-Agent
+	
 
 RUN echo "force_color_prompt=yes" >> /root/.bashrc && \
 	echo "export PS1='\[\033[01;31m\]\u@\h[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$'" >> /root/.bashrc
